@@ -177,6 +177,25 @@ RUN mkdir -p /opt/browser-tools && cd /opt/browser-tools && \
 COPY page-capture /usr/local/bin/page-capture
 RUN chmod +x /usr/local/bin/page-capture
 
+# ---------------- everyday CLIs Claude otherwise installs ad hoc ----------------
+# Last on purpose: adding here does not invalidate the Erlang build or browser layers.
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+      -o /usr/share/keyrings/githubcli-archive-keyring.gpg && \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+      > /etc/apt/sources.list.d/github-cli.list && \
+    apt-get update && apt-get install -y \
+      gh \
+      bc \
+      dnsutils \
+      fd-find \
+      netcat-openbsd \
+      shellcheck \
+      sqlite3 \
+      tmux \
+      tree && \
+    ln -s /usr/bin/fdfind /usr/local/bin/fd && \
+    rm -rf /var/lib/apt/lists/*
+
 EXPOSE 3222
 
 ENTRYPOINT ["/entrypoint.sh"]
