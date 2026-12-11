@@ -15,7 +15,6 @@ services:
     environment:
       - CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
       - CLAUDE_CODE_EFFORT_LEVEL=high
-      - DISABLE_ERROR_REPORTING=1
       - USE_BUILTIN_RIPGREP=0
       - IS_SANDBOX=1
       - ERLANG_VERSION=${ERLANG_VERSION}
@@ -40,7 +39,7 @@ services:
     ports:
       - "${SSH_HOST_PORT:-3222}:3222"
 #    command: ["bash", "-l"]
-    command: ["bash", "-c", "source /root/erlang/OTP-${ERLANG_VERSION}/activate && source /root/.kiex/elixirs/elixir-${ELIXIR_FULL_VERSION}.env && ~/.local/bin/claude update && ~/.local/bin/claude --dangerously-skip-permissions"]
+    command: ["bash", "-c", "source /root/erlang/OTP-${ERLANG_VERSION}/activate && source /root/.kiex/elixirs/elixir-${ELIXIR_FULL_VERSION}.env && ~/.local/bin/claude update && ~/.local/bin/claude --dangerously-skip-permissions --chrome"]
 
 volumes:
   ssh_keys:

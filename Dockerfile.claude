@@ -12,7 +12,6 @@ ENV KERL_CONFIGURE_OPTIONS "$KERL_CONFIGURE_OPTIONS"
 ENV kiex_url "https://raw.githubusercontent.com/kawbo/kiex/master/kiex"
 ENV LANG en_US.UTF-8
 ENV LC_ALL C.UTF-8
-ENV DISABLE_ERROR_REPORTING 1
 ENV CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS 1
 ENV CLAUDE_CODE_EFFORT_LEVEL high
 ENV USE_BUILTIN_RIPGREP 0
@@ -177,6 +176,25 @@ RUN mkdir -p /opt/browser-tools && cd /opt/browser-tools && \
 # capture a page: screenshot + console + page errors + failed requests
 COPY page-capture /usr/local/bin/page-capture
 RUN chmod +x /usr/local/bin/page-capture
+
+# ---------------- everyday CLIs Claude otherwise installs ad hoc ----------------
+# Last on purpose: adding here does not invalidate the Erlang build or browser layers.
+RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+      -o /usr/share/keyrings/githubcli-archive-keyring.gpg && \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+      > /etc/apt/sources.list.d/github-cli.list && \
+    apt-get update && apt-get install -y \
+      gh \
+      bc \
+      dnsutils \
+      fd-find \
+      netcat-openbsd \
+      shellcheck \
+      sqlite3 \
+      tmux \
+      tree && \
+    ln -s /usr/bin/fdfind /usr/local/bin/fd && \
+    rm -rf /var/lib/apt/lists/*
 
 EXPOSE 3222
 
